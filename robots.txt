@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luyazeee625-lang.github.io/wkuk/sitemap.xml
