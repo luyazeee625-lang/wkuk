@@ -143,7 +143,15 @@ h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px
 /* 마지막 안내 */
 .closing{text-align:center}
 .closing .cta-row{justify-content:center}
-.closing h2{margin-bottom:8px;font-weight:500}
+.closing h2{margin-bottom:8px;font-weight:500;color:#fff}
+/* 11-27: 마지막 영역만 화면 폭 전체 검정 바탕, 흰 글씨 */
+.closing{background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);border-top:0}
+.closing .sec-sub{color:#fff}
+.closing .btn:not(.is-soon){color:#fff;background:rgba(220,38,38,.35)}
+.closing .btn:not(.is-soon):hover{background:rgba(220,38,38,.5)}
+.closing :focus-visible{outline-color:#fff}
+.closing + *{border-top:0}
+footer{border-top:1px solid rgba(255,255,255,.16)}
 
 /* 바닥 (검정 띠) */
 footer{background:var(--ink);color:#fff}
@@ -323,7 +331,7 @@ footer :focus-visible{outline-color:#fff}
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
-      <h2 id="closing-title">누가 죽였을까?</h2>
+      <h2 id="closing-title">... 누가 죽였을까?</h2>
       <p class="sec-sub">친구를 불러 한 판 시작해 보세요.</p>
       <div class="cta-row">
         <div>
