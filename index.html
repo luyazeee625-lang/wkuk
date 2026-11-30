@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>후킬유킬 | 폰으로 하는 머더 미스터리</title>
 <meta name="description" content="오늘 이 크라임씬, 누가 범인일까. 친구와 각자 폰으로 용의자 한 명을 맡아 범인을 찾는 머더 미스터리 추리 게임. 진행자 없이 한 판 약 50분, 혼자 하는 사건도 있어요. 모든 사건 무료.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#EEEEF0">
 <meta name="google-site-verification" content="coW431xdc5W4wdZTQNdV7MAdFyXpagKvaAB5gAQWWxg" />
 <meta name="naver-site-verification" content="9e53193899825693e32135737301516cf557d591" />
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -37,11 +37,11 @@
 }
 </script>
 <style>
-/* 레이아웃: 흰 바탕 한 장짜리. 색은 흰색, 검정, 투명 빨강만 쓴다 (빨강 채움과 선은 반투명, 글자만 빨강). 제목 글꼴 IBM Plex Sans KR 700.
+/* 레이아웃: 흰 바탕 한 장짜리. 색은 옅은 회색 바탕, 흰색, 검정, 투명 빨강만 쓴다 (빨강 채움과 선은 반투명, 글자만 빨강). 제목 글꼴 IBM Plex Sans KR 700.
    첫 화면 = 카피 + 플레이하기 버튼 + 대표 그림, 그 아래 사건별 탭, 진행 3단계, 검정 바닥 */
 :root{
-  --bg:#FFFFFF; --ink:#09090B; --text:#18181B; --muted:#52525B; --faint:#71717A;
-  --line:#E4E4E7; --soft:#F4F4F5;
+  --bg:#EEEEF0; --ink:#09090B; --text:#18181B; --muted:#52525B; --faint:#71717A;
+  --line:#D4D4D8; --soft:#E4E4E7; --card:#F7F7F8;
   --red:#DC2626;
   --font-display:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --red-tint:rgba(220,38,38,.12); --red-line:rgba(220,38,38,.55);
@@ -111,15 +111,14 @@ h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px
 .js .panels{gap:0}
 .panel{display:grid;gap:24px}
 .panel[hidden]{display:none}
-@media (min-width:760px){.panel{grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}}
-.poster{margin:0;max-width:260px;border-radius:12px;overflow:hidden;background:var(--ink)}
-.poster img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.poster{margin:0;border-radius:12px;overflow:hidden;background:var(--ink)}
+.poster img{display:block;width:100%;height:auto;aspect-ratio:1024/682;object-fit:cover}
 .case-no{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--red)}
 .panel h3{margin:4px 0 0;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.6vw,40px);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
 .tagline{margin:8px 0 0;font-size:17px;color:var(--muted)}
 .synopsis{margin:24px 0 0;max-width:36em;font-size:16px;color:var(--text)}
 .synopsis b{font-weight:700;color:var(--ink)}
-.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.specs{background:var(--card);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 @media (min-width:560px){.specs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .spec{padding:12px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .spec:last-child{border-right:0}
@@ -127,7 +126,7 @@ h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px
 .spec dd{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
 .sus-title{margin:24px 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--faint)}
 .sus{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.sus li{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.4;color:var(--text)}
+.sus li{background:var(--card);padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.4;color:var(--text)}
 .sus li b{display:block;font-size:15px;color:var(--ink)}
 .panel .btn{margin-top:32px}
 .panel .cta-note{margin-top:8px}
@@ -135,7 +134,7 @@ h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px
 /* 진행 순서 */
 .steps{display:grid;gap:16px;margin:0;padding:0;list-style:none}
 @media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.step{padding:24px;border:1px solid var(--ink);border-radius:12px}
+.step{padding:24px;border:1px solid var(--ink);border-radius:12px;background:var(--card)}
 .step-no{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--red)}
 .step h3{margin:0;font-size:19px;line-height:1.4;color:var(--ink)}
 .step p{margin:8px 0 0;font-size:15px;color:var(--text)}
@@ -215,7 +214,7 @@ footer :focus-visible{outline-color:#fff}
 
       <div class="panels">
         <article class="panel" role="tabpanel" id="case-night-train" aria-labelledby="tab-night-train">
-          <figure class="poster"><img src="assets/poster-christmas-night-train.jpg" width="600" height="900" loading="lazy" alt="크리스마스 야간열차 포스터. 눈 내리는 창가 객실"></figure>
+          <figure class="poster"><img src="assets/wide-christmas-night-train.jpg" width="1024" height="682" loading="lazy" alt="크리스마스 야간열차 포스터. 눈 내리는 창가 객실"></figure>
           <div>
             <p class="case-no">PARTY CASE 001 / 첫 플레이 추천</p>
             <h3>크리스마스 야간열차</h3>
@@ -238,7 +237,7 @@ footer :focus-visible{outline-color:#fff}
         </article>
 
         <article class="panel" role="tabpanel" id="case-after-the-play" aria-labelledby="tab-after-the-play">
-          <figure class="poster"><img src="assets/poster-after-the-play.jpg" width="600" height="900" loading="lazy" alt="연극이 끝나고 난 뒤 포스터. 어두운 무대에 한 줄기 조명"></figure>
+          <figure class="poster"><img src="assets/wide-after-the-play.jpg" width="1024" height="682" loading="lazy" alt="연극이 끝나고 난 뒤 포스터. 어두운 무대에 한 줄기 조명"></figure>
           <div>
             <p class="case-no">PARTY CASE 002</p>
             <h3>연극이 끝나고 난 뒤</h3>
@@ -262,7 +261,7 @@ footer :focus-visible{outline-color:#fff}
         </article>
 
         <article class="panel" role="tabpanel" id="case-last-frame" aria-labelledby="tab-last-frame">
-          <figure class="poster"><img src="assets/poster-the-last-frame.jpg" width="600" height="900" loading="lazy" alt="마지막 사진 포스터. 불 꺼진 촬영 스튜디오"></figure>
+          <figure class="poster"><img src="assets/wide-the-last-frame.jpg" width="1024" height="682" loading="lazy" alt="마지막 사진 포스터. 불 꺼진 촬영 스튜디오"></figure>
           <div>
             <p class="case-no">SOLO CASE 001</p>
             <h3>마지막 사진</h3>
@@ -283,7 +282,7 @@ footer :focus-visible{outline-color:#fff}
         </article>
 
         <article class="panel" role="tabpanel" id="case-deadline" aria-labelledby="tab-deadline">
-          <figure class="poster"><img src="assets/poster-deadline.jpg" width="600" height="900" loading="lazy" alt="데드라인 투 유 포스터. 콘티 원고가 놓인 밤의 편집실"></figure>
+          <figure class="poster"><img src="assets/wide-deadline.jpg" width="1024" height="682" loading="lazy" alt="데드라인 투 유 포스터. 콘티 원고가 놓인 밤의 편집실"></figure>
           <div>
             <p class="case-no">PARTY CASE 003</p>
             <h3>데드라인 투 유</h3>
