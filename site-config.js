@@ -5,7 +5,7 @@
      둘 다 비면           -> "곧 출시돼요" (눌리지 않음)
 */
 window.SITE_CONFIG = {
-  appStore: "https://apps.apple.com/app/apple-store/id6820794194?pt=129531755&ct=homepage&mt=8", // 11-26 출시. 출시 뒤 App Store 주소 (https://apps.apple.com/...)
+  appStore: "https://wkuk.kr/app/?c=homepage", // 12-30 원링크 (app/index.html): 아이폰은 App Store, 안드로이드는 Google Play, 컴퓨터는 버튼 두 개
   preorderForm: "",   // 체험단 신청 설문 주소 (구글 폼 등)
   instagram: "https://www.instagram.com/whokill_ukill/", // 후킬유킬 인스타그램 주소 (https://www.instagram.com/아이디/)
   contactEmail: "wkuk.help@gmail.com"

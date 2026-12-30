@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>후킬유킬 앱 받기</title>
+<meta property="og:title" content="후킬유킬 앱 받기">
+<meta property="og:description" content="오늘 이 크라임씬, 누가 범인일까">
+<meta property="og:image" content="https://wkuk.kr/assets/hero-brand.jpg">
+<meta property="og:url" content="https://wkuk.kr/app/">
+<meta property="og:type" content="website">
+<!-- 원링크: 아이폰·아이패드는 App Store, 안드로이드는 Google Play 로 바로 이동. 컴퓨터는 버튼 두 개를 보여 준다.
+     채널별로 보려면 뒤에 ?c=insta 처럼 영문 이름을 붙인다 (App Store 캠페인, Google Play utm_source 로 전달). -->
+<script>
+(function () {
+  var m = /[?&]c=([A-Za-z0-9_-]{1,30})(?:&|$)/.exec(location.search);
+  var c = m ? m[1] : 'onelink';
+  var ios = 'https://apps.apple.com/kr/app/id6820794194?pt=129531755&ct=' + c + '&mt=8';
+  var android = 'https://play.google.com/store/apps/details?id=com.whokillyoukill.app&referrer=' + encodeURIComponent('utm_source=' + c + '&utm_medium=onelink');
+  var ua = navigator.userAgent;
+  var isAndroid = /android/i.test(ua);
+  // 아이패드는 컴퓨터(Macintosh)로 보이므로 터치 지원으로 구분한다
+  var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
+  window.STORE = { ios: ios, android: android, go: isAndroid ? android : isIOS ? ios : null };
+  if (window.STORE.go) location.replace(window.STORE.go);
+})();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#111;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+  main{width:100%;max-width:360px;padding:32px 24px;box-sizing:border-box;text-align:center}
+  h1{font-size:28px;margin:0 0 8px}
+  p{font-size:16px;line-height:1.6;color:#444;margin:0 0 28px}
+  a{display:block;padding:16px;margin-top:12px;border:1px solid #111;border-radius:12px;background:#111;color:#fff;font-size:17px;font-weight:700;text-decoration:none}
+  a:focus-visible{outline:3px solid #888;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>후킬유킬</h1>
+  <p>쓰는 휴대전화에 맞는 스토어를 골라 주세요.</p>
+  <a id="ios" href="https://apps.apple.com/kr/app/id6820794194">App Store에서 받기</a>
+  <a id="android" href="https://play.google.com/store/apps/details?id=com.whokillyoukill.app">Google Play에서 받기</a>
+</main>
+<script>
+  document.getElementById('ios').href = STORE.ios;
+  document.getElementById('android').href = STORE.android;
+</script>
+</body>
+</html>
